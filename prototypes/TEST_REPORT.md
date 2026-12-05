@@ -5,7 +5,7 @@
 **In three lines.**
 1. 32 of 32 tests pass with 430 checks (427 names), none failed and no step reverted, on two runners written apart from each other, as a read-only simulation of Robinhood Chain (chain 4663) on its public node. Last run, 5 Dec 2026: the first runner at 19:51 UTC on blocks 130,906,834 to 130,907,805; the second from 19:48 to 20:00 UTC on blocks 130,905,801 to 130,912,712. Nothing was sent to the chain.
 2. What the tests do not catch: on 29 Nov 2026 a blind check broke 69 rules on purpose and the tests caught 58. Of the other 11, five changes make no difference that a test could see, and six sit on paths no test covers yet.
-3. Not repaired: the blind check's seven findings and one fault our own probes found. They stand below, before the results. No human engineer has reviewed this code yet, and none of this is an audit.
+3. Not repaired: the blind check's seven findings and one fault our own probes found. They stand below, before the results. An engineer started an initial scope check of this code on 4 Dec 2026; there is no contract yet, no human review is finished, and none of this is an audit.
 
 ## What is open
 

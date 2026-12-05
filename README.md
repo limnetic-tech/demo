@@ -41,7 +41,7 @@ Open the live link, https://limnetic-tech.github.io/demo/, or keep your own copy
 
 `prototypes/` holds the prototypes of the vault's main route: four prototype files and one file of test doubles (309 lines, 14 contracts), their interfaces, 32 tests and the two runners we use. The tests run as a read-only simulation of Robinhood Chain on its public node: nothing is sent to the chain, and nothing is deployed. They pass 32 of 32 with 430 checks on both runners; the last run, of 5 Dec 2026, is in `prototypes/TEST_REPORT.md`.
 
-The report says first what is open. A blind check broke 69 rules on purpose and the tests caught 58; the report says what the other 11 are. The blind check's seven findings and one fault our own probes found are not repaired yet; two of them are the cases K42 and K44 in the demo. The blind check was a separate AI review: no human engineer has reviewed this code yet, and none of this is an audit.
+The report says first what is open. A blind check broke 69 rules on purpose and the tests caught 58; the report says what the other 11 are. The blind check's seven findings and one fault our own probes found are not repaired yet; two of them are the cases K42 and K44 in the demo. The blind check was a separate AI review. An engineer started an initial scope check of this code on 4 Dec 2026; there is no contract yet, no human review is finished, and none of this is an audit.
 
 These are prototypes for tests, not product code. No product code exists yet, and there is no prototype of the adapters for a posted reward, for holding or for a loan. No contract is audited. The prototypes are published to be read and run, not to be deployed or reused: they carry no licence, except `prototypes/pack/interfaces/Core.sol` (MIT).
 

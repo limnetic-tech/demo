@@ -5,7 +5,7 @@
 **In three lines.**
 1. Four prototype files and one file of test doubles (309 lines, 14 contracts), their interfaces and 32 tests of the vault's main route: lending USDG in the chain's main lending vault, with the limits around it.
 2. The tests run as a read-only simulation of Robinhood Chain (chain 4663) on its public node; nothing is sent to the chain. They pass 32 of 32 with 430 checks on two runners written apart from each other. The last run is in `TEST_REPORT.md`.
-3. The report says first what is open: 11 of 69 rules broken on purpose were not caught, and the blind check's seven findings and one fault our own probes found are not repaired. The blind check was a separate AI review. No human engineer has reviewed this code yet, and none of this is an audit.
+3. The report says first what is open: 11 of 69 rules broken on purpose were not caught, and the blind check's seven findings and one fault our own probes found are not repaired. The blind check was a separate AI review. An engineer started an initial scope check of this code on 4 Dec 2026; there is no contract yet, no human review is finished, and none of this is an audit.
 
 ## What is here
 
