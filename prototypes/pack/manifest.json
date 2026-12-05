@@ -1,0 +1,2013 @@
+{
+  "harness": 1.1,
+  "compiler": {
+    "version": "0.8.28",
+    "evmVersion": "cancun",
+    "optimizer_runs": 200,
+    "via_ir": false
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "file": "scenarios/T1_Main.sol",
+      "contract": "T1_Main",
+      "claim": "Blocked allocations leave new deposits idle; ordinary exits draw and trim the holding.",
+      "touches": [
+        "D300",
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "3000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 300
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T1b",
+      "file": "scenarios/T1b_Cash.sol",
+      "contract": "T1b_Cash",
+      "claim": "The main route delivers F but refuses F plus one atom, subject to the explicit share funding fixture.",
+      "touches": [
+        "D300",
+        "F boundary"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        },
+        {
+          "token": "MAIN_VAULT",
+          "to": "$test",
+          "amount": "200000000000000000000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": [
+        {
+          "before_step": "step2",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "1000000"
+          },
+          "label": "L: simulated main idle USD 1; synthetic main share funding supported in order 5c run, not a real owner balance."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "file": "scenarios/T2_Fallback.sol",
+      "contract": "T2_Fallback",
+      "claim": "Failed or stale marks use the dated fallback and deposits close while idle exits continue.",
+      "touches": [
+        "D295",
+        "D301",
+        "MR-4.1 point 9"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "125000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 259198
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T2b",
+      "file": "scenarios/T2b_FailedPayout.sol",
+      "contract": "T2b_FailedPayout",
+      "claim": "A failed mark does not renew the cache age on a payout drawn from that holding.",
+      "touches": [
+        "D295",
+        "D301",
+        "MR-4.1 point 9"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        },
+        {
+          "name": "markBuilder",
+          "contract": "MainMarkBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings",
+        "$markBuilder"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "3000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T2c",
+      "file": "scenarios/T2c_NoLag.sol",
+      "contract": "T2c_NoLag",
+      "claim": "A failed zero-valued read alone shuts deposits with zero book lag.",
+      "touches": [
+        "D295",
+        "D301",
+        "MR-4.1 point 9"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3",
+      "file": "scenarios/T3_Force.sol",
+      "contract": "T3_Force",
+      "claim": "Accrued forced exit charges 1% on the forced proceeds and enforces the whole-sale floor. The mark is refreshed in an earlier step.",
+      "touches": [
+        "D293",
+        "MR-4.1 point 10"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "11000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 86400
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 86400
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3b",
+      "file": "scenarios/T3b_Liquid.sol",
+      "contract": "T3b_Liquid",
+      "claim": "Ordinary cash is used first; with both cash routes dry a force may sell one holding while another remains.",
+      "touches": [
+        "D293",
+        "liquid part"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "5000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T4",
+      "file": "scenarios/T4_Rate.sol",
+      "contract": "T4_Rate",
+      "claim": "Independent USD 100,000 books measure the zero wait and the 0.1% gift boundary under the 200% annual cap.",
+      "touches": [
+        "D295",
+        "rate cap setting"
+      ],
+      "deploy": [],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "202000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 14191
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 2
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T4b",
+      "file": "scenarios/T4b_Yield.sol",
+      "contract": "T4b_Yield",
+      "claim": "A 4% annual yield is recognised under the 200% cap; a 3% cap creates lag; losses enter in full.",
+      "touches": [
+        "D295",
+        "rate cap setting"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "201000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1209600
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T4c",
+      "file": "scenarios/T4c_OnePercent.sol",
+      "contract": "T4c_OnePercent",
+      "claim": "An independent book measures the 1% gift boundary and the one-sum reward; exits remain open.",
+      "touches": [
+        "D295",
+        "rate cap setting"
+      ],
+      "deploy": [],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "105000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 156103
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 2
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T5",
+      "file": "scenarios/T5_Seed.sol",
+      "contract": "T5_Seed",
+      "claim": "Setup, first shares and seed custody are locked; later deposits retain bounded rounding.",
+      "touches": [
+        "D293",
+        "seed setting",
+        "MR-4.1 launch tasks"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "3000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 15811200
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T5b",
+      "file": "scenarios/T5b_Unseeded.sol",
+      "contract": "T5b_Unseeded",
+      "claim": "Without the seed the smallest first deposit is vulnerable to a long donation recognition lag.",
+      "touches": [
+        "seed contrast"
+      ],
+      "deploy": [],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 15811200
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6",
+      "file": "scenarios/T6_Signal.sol",
+      "contract": "T6_Signal",
+      "claim": "A second low after 5 minutes with no intervening high confirms; a high resets; 299 seconds does not confirm.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 299
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 300
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6b",
+      "file": "scenarios/T6b_Timer.sol",
+      "contract": "T6b_Timer",
+      "claim": "A low left uncleared for 60 minutes confirms the exit.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 3599
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6c",
+      "file": "scenarios/T6c_Gap.sol",
+      "contract": "T6c_Gap",
+      "claim": "A three-hour gap after a reading below the median confirms and stale data blocks adding.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 10800
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 10799
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6dA",
+      "file": "scenarios/T6dA_Recovery.sol",
+      "contract": "T6dA_Recovery",
+      "claim": "23 hourly readings do not reopen; a missing hour and a low reset the count.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "MainOnlyBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 300
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step7",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step8",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step9",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step10",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step11",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step12",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step13",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step14",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step15",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step16",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step17",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step18",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step19",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step20",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step21",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step22",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step23",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step24",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step25",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step26",
+          "after_seconds": 7200
+        },
+        {
+          "fn": "step27",
+          "after_seconds": 3600
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6dB",
+      "file": "scenarios/T6dB_Recovery.sol",
+      "contract": "T6dB_Recovery",
+      "claim": "24 consecutive hourly readings reopen and admit the return.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "MainOnlyBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 300
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step7",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step8",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step9",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step10",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step11",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step12",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step13",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step14",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step15",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step16",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step17",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step18",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step19",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step20",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step21",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step22",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step23",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step24",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step25",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step26",
+          "after_seconds": 3600
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6e",
+      "file": "scenarios/T6e_Bar.sol",
+      "contract": "T6e_Bar",
+      "claim": "Seven days and 48 hours are exact boundaries; reference median is fixed when two founders give notice.",
+      "touches": [
+        "D303",
+        "MR-4.1 points 1 and 12"
+      ],
+      "deploy": [
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "$readings"
+      ],
+      "fund": [],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 300
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 604799
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 172799
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6f",
+      "file": "scenarios/T6f_Sparse.sol",
+      "contract": "T6f_Sparse",
+      "claim": "160 present readings update the median, 159 preserve it and prevent adding.",
+      "touches": [
+        "D303",
+        "MR-4.1 points 1 and 12"
+      ],
+      "deploy": [
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "$readings"
+      ],
+      "fund": [],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 32400
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 3600
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6g",
+      "file": "scenarios/T6g_FrozenBar.sol",
+      "contract": "T6g_FrozenBar",
+      "claim": "A lower rolling median does not reduce the frozen bar or allow funds back in.",
+      "touches": [
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "MainOnlyBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 300
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step7",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step8",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step9",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step10",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step11",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step12",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step13",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step14",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step15",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step16",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step17",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step18",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step19",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step20",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step21",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step22",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step23",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step24",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step25",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step26",
+          "after_seconds": 3600
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T1c",
+      "file": "scenarios/T1c_Claim.sol",
+      "contract": "T1c_Claim",
+      "claim": "The main vault cash cap uses the claim and balance, including atom boundaries.",
+      "touches": [
+        "D300",
+        "Order 6 R4"
+      ],
+      "deploy": [],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3c",
+      "file": "scenarios/T3c_Router.sol",
+      "contract": "T3c_Router",
+      "claim": "A lender can force only his approved shares and only with an earlier mark; refused paths leave funds untouched.",
+      "touches": [
+        "D293",
+        "Order 6 R1",
+        "Order 6 R2",
+        "Order 6 R4"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "4000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step7",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step8",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step9",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step10",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step11",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3d",
+      "file": "scenarios/T3d_FailedF.sol",
+      "contract": "T3d_FailedF",
+      "claim": "Failed F is not missing cash; actual ordinary payout succeeds and force is refused.",
+      "touches": [
+        "D293",
+        "Order 6 R3"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "5000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6h",
+      "file": "scenarios/T6h_Boundary.sol",
+      "contract": "T6h_Boundary",
+      "claim": "Freshness and two-thirds recovery are strict at the exact boundary.",
+      "touches": [
+        "D303",
+        "Order 6 R4"
+      ],
+      "deploy": [
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "0x0000000000000000000000000000000000000000",
+        "$readings"
+      ],
+      "fund": [],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 3599
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 300
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step6",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step7",
+          "after_seconds": 3600
+        },
+        {
+          "fn": "step8",
+          "after_seconds": 3600
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T1d",
+      "file": "scenarios/T1d_CashClaim.sol",
+      "contract": "T1d_CashClaim",
+      "claim": "The actual MainCash.read path caps market cash by the main vault claim and includes idle once.",
+      "touches": [
+        "R10",
+        "D300"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "0x0000000000000000000000000000000000000000"
+      ],
+      "fund": [],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": [
+        {
+          "before_step": "step2",
+          "replace": "MAIN_VAULT_ADAPTER",
+          "with_code_of": "ClaimLowDouble",
+          "label": "U: test-only claim read; no live position change."
+        },
+        {
+          "before_step": "step2",
+          "replace": "MORPHO",
+          "with_code_of": "MarketCashDouble",
+          "label": "U: test-only supply 6000 USDG and borrow 1000 USDG."
+        },
+        {
+          "before_step": "step2",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "1000000"
+          },
+          "label": "U: main idle USD 1."
+        },
+        {
+          "before_step": "step2",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "9000000000"
+          },
+          "label": "U: lending contract USDG balance USD 9000."
+        },
+        {
+          "before_step": "step3",
+          "replace": "MAIN_VAULT_ADAPTER",
+          "with_code_of": "ClaimHighDouble",
+          "label": "U: test-only claim read; no live position change."
+        },
+        {
+          "before_step": "step3",
+          "replace": "MORPHO",
+          "with_code_of": "MarketCashDouble",
+          "label": "U: test-only supply 6000 USDG and borrow 1000 USDG."
+        },
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "1000000"
+          },
+          "label": "U: main idle USD 1."
+        },
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "9000000000"
+          },
+          "label": "U: lending contract USDG balance USD 9000."
+        }
+      ]
+    },
+    {
+      "id": "T3e",
+      "file": "scenarios/T3e_Refresh.sol",
+      "contract": "T3e_Refresh",
+      "claim": "A same-second refresh cannot void an unchanged earlier mark; a changed mark still refuses the force.",
+      "touches": [
+        "R8",
+        "D293"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "4000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3f",
+      "file": "scenarios/T3f_IdleAtom.sol",
+      "contract": "T3f_IdleAtom",
+      "claim": "The router pays one idle atom first and charges only the remaining forced amount.",
+      "touches": [
+        "R9",
+        "D293"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "3000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3g",
+      "file": "scenarios/T3g_MainDust.sol",
+      "contract": "T3g_MainDust",
+      "claim": "With F unreadable the router pays an ordinary-only exit and then main dust before a charged force.",
+      "touches": [
+        "R9",
+        "D293"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "6000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3h",
+      "file": "scenarios/T3h_AgeAllowance.sol",
+      "contract": "T3h_AgeAllowance",
+      "claim": "A refreshed source cannot renew an old adapter mark; exact shares approved are enough at 3599 seconds, not at 3600 seconds.",
+      "touches": [
+        "R10",
+        "R11",
+        "D293"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "3000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 3599
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T3i",
+      "file": "scenarios/T3i_MixedCash.sol",
+      "contract": "T3i_MixedCash",
+      "claim": "The router pays one idle atom and USD 50 of actual main cash before forcing USD 99.",
+      "touches": [
+        "R9",
+        "D293"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "AdapterBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "5000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": [
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "50000000"
+          },
+          "label": "U: USD 50 main idle; isolated state override."
+        },
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "0"
+          },
+          "label": "U: lending contract cannot deliver any USDG; isolated state override."
+        }
+      ]
+    },
+    {
+      "id": "T6i",
+      "file": "scenarios/T6i_FailedSignal.sol",
+      "contract": "T6i_FailedSignal",
+      "claim": "A confirmed fall pays the whole main holding through the ordinary route even with an unreadable F.",
+      "touches": [
+        "R7",
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "MainOnlyBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 10800
+        }
+      ],
+      "fixtures": []
+    },
+    {
+      "id": "T6j",
+      "file": "scenarios/T6j_PartialSignal.sol",
+      "contract": "T6j_PartialSignal",
+      "claim": "After a confirmed fall actual partial cash is withdrawn, a dry retry leaves the exit unresolved, and returned cash completes it.",
+      "touches": [
+        "R7",
+        "D303",
+        "MR-4.1 point 1"
+      ],
+      "deploy": [
+        {
+          "name": "adapters",
+          "contract": "MainOnlyBuilder",
+          "args": []
+        },
+        {
+          "name": "readings",
+          "contract": "ReadingBuilder",
+          "args": []
+        }
+      ],
+      "constructor_args": [
+        "$adapters",
+        "$readings"
+      ],
+      "fund": [
+        {
+          "token": "USDG",
+          "to": "$test",
+          "amount": "2000000000"
+        }
+      ],
+      "steps": [
+        {
+          "fn": "step1",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step2",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step3",
+          "after_seconds": 10800
+        },
+        {
+          "fn": "step4",
+          "after_seconds": 1
+        },
+        {
+          "fn": "step5",
+          "after_seconds": 1
+        }
+      ],
+      "fixtures": [
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "400000000"
+          },
+          "label": "U: main idle USD 400; synthetic capacity."
+        },
+        {
+          "before_step": "step3",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "0"
+          },
+          "label": "U: lending contract balance zero."
+        },
+        {
+          "before_step": "step4",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "0"
+          },
+          "label": "U: still dry."
+        },
+        {
+          "before_step": "step4",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "0"
+          },
+          "label": "U: still dry."
+        },
+        {
+          "before_step": "step5",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MAIN_VAULT",
+            "amount": "2000000000"
+          },
+          "label": "U: cash returned to main while F still fails."
+        },
+        {
+          "before_step": "step5",
+          "set_balance": {
+            "token": "USDG",
+            "of": "MORPHO",
+            "amount": "0"
+          },
+          "label": "U: lending contract remains dry."
+        }
+      ]
+    }
+  ]
+}

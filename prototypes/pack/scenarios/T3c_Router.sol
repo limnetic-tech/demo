@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity 0.8.28;
+import {Scenario} from "./Support.sol";
+import {Vault} from "../interfaces/Core.sol";
+import {ReadingDouble} from "../contracts/Doubles.sol";
+import {TestHoldingAdapter,ChangedValue,AccrueFirst} from "../contracts/Adapters.sol";
+import {ForceRouter} from "../contracts/ForceRouter.sol";
+contract T3c_Router is Scenario {
+ Parts p;ReadingDouble s;TestHoldingAdapter h;ForceRouter router;
+ constructor(address x,address y) Scenario(x,y){}
+ function step1() external {actors();p=create(32,RATE);(s,h)=hold(p);p.g.finish();seed(p);funds(a,p.v,1000e6);funds(b,p.v,1000e6);(bool ok,)=dep(a,p.v,1000e6,address(a));yes("T3c_a",ok);(ok,)=dep(b,p.v,1000e6,address(b));yes("T3c_b",ok);put(p,s,h,3000e6);lock(p,address(0),address(0));router=new ForceRouter(address(p.v),address(h));cmp("T3c_idle",USDG.balanceOf(address(p.v)),0);}
+ function forceData() internal view returns(bytes memory){return abi.encodeCall(Vault.forceDeallocate,(address(h),bytes(""),99e6,address(a)));}
+ function step2() external {mark(s,3000e6);p.v.accrueInterest();(bool ok,bytes memory ret)=a.exec(address(p.v),forceData());refused("T3c_no_fix",ok,ret,ChangedValue.selector);(ok,ret)=stranger.exec(address(h),abi.encodeCall(h.fixForceValue,()));refused("T3c_fix_after_accrue",ok,ret,AccrueFirst.selector);}
+ function step3() external {h.fixForceValue();(bool fixed_,uint256 v)=h.fixedForceValue();yes("T3c_fixed",fixed_&&v==3000e6);(bool ok,bytes memory ret)=stranger.exec(address(h),abi.encodeCall(h.fixForceValue,()));refused("T3c_second_fix",ok,ret,ChangedValue.selector);}
+ function step4() external {(bool fixed_,)=h.fixedForceValue();yes("T3c_not_carried",!fixed_);p.v.accrueInterest();(bool ok,bytes memory ret)=a.exec(address(p.v),forceData());refused("T3c_separate_tx",ok,ret,ChangedValue.selector);}
+ function step5() external {mark(s,3500e6);(bool approved,)=b.exec(address(p.v),abi.encodeCall(Vault.approve,(address(router),type(uint256).max)));yes("T3c_probe_approved",approved);uint256 shares=p.v.balanceOf(address(b));uint256 bal=USDG.balanceOf(address(b));(bool ok,bytes memory ret)=b.exec(address(router),abi.encodeCall(router.force,(99e6)));refused("T3c_before_fix_changed",ok,ret,ChangedValue.selector);cmp("T3c_change_no_burn",p.v.balanceOf(address(b)),shares);cmp("T3c_change_no_pay",USDG.balanceOf(address(b)),bal);yes("T3c_refresh_in_tx",h.refresh());(ok,ret)=b.exec(address(router),abi.encodeCall(router.force,(99e6)));refused("T3c_same_tx_refresh",ok,ret,ChangedValue.selector);(approved,)=b.exec(address(p.v),abi.encodeCall(Vault.approve,(address(router),0)));yes("T3c_probe_revoked",approved);mark(s,3000e6);yes("T3c_refresh_restored",h.refresh());}
+ function step6() external {uint256 shares=p.v.balanceOf(address(a));uint256 bal=USDG.balanceOf(address(a));(bool ok,bytes memory ret)=a.exec(address(router),abi.encodeCall(router.force,(99e6)));panic11("T3c_no_approval",ok,ret);cmp("T3c_no_approval_shares",p.v.balanceOf(address(a)),shares);cmp("T3c_no_approval_cash",USDG.balanceOf(address(a)),bal);}
+ function step7() external {(bool ok,)=a.exec(address(p.v),abi.encodeCall(Vault.approve,(address(router),type(uint256).max)));yes("T3c_approval",ok);}
+ function step8() external {uint256 cash=USDG.balanceOf(address(a));uint256 other=p.v.balanceOf(address(b));uint256 shares=p.v.balanceOf(address(a));uint256 expect=p.v.previewWithdraw(99e6)+p.v.previewWithdraw(990000);(bool ok,)=a.exec(address(router),abi.encodeCall(router.force,(99e6)));yes("T3c_one_call",ok);cmp("T3c_paid",USDG.balanceOf(address(a))-cash,99e6);uint256 burn=shares-p.v.balanceOf(address(a));yes("T3c_charge",burn+1>=expect&&burn<=expect+1);cmp("T3c_other_shares",p.v.balanceOf(address(b)),other);(bool fixed_,)=h.fixedForceValue();yes("T3c_slots_cleared",!fixed_);}
+ function step9() external {uint256 aShares=p.v.balanceOf(address(a));uint256 bShares=p.v.balanceOf(address(b));(bool ok,bytes memory ret)=b.exec(address(router),abi.encodeCall(router.force,(99e6)));panic11("T3c_other_approval_unusable",ok,ret);cmp("T3c_a_unchanged",p.v.balanceOf(address(a)),aShares);cmp("T3c_b_unchanged",p.v.balanceOf(address(b)),bShares);}
+ function step10() external {(bool ok,)=b.exec(address(p.v),abi.encodeCall(Vault.approve,(address(router),type(uint256).max)));yes("T3c_b_approval",ok);}
+ function step11() external {uint256 cash=USDG.balanceOf(address(b));uint256 aShares=p.v.balanceOf(address(a));(bool ok,)=b.exec(address(router),abi.encodeCall(router.force,(99e6)));yes("T3c_b_one_call",ok);cmp("T3c_b_paid",USDG.balanceOf(address(b))-cash,99e6);cmp("T3c_a_not_spent",p.v.balanceOf(address(a)),aShares);}
+}

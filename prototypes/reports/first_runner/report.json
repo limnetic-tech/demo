@@ -1,0 +1,6627 @@
+{
+ "run": "2026-12-05 19:51 UTC",
+ "solc": "0.8.28+commit.7893614a.Emscripten.clang",
+ "node": "https://rpc.mainnet.chain.robinhood.com/",
+ "runner": "0x00000000000000000000000000000000000c0de0",
+ "reports": [
+  {
+   "id": "T1",
+   "contract": "T1_Main",
+   "claim": "Blocked allocations leave new deposits idle; ordinary exits draw and trim the holding.",
+   "touches": [
+    "D300",
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T1_Main",
+     "ok": true,
+     "gas": 4074068
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15981983,
+     "time": 1796500201,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1317146,
+     "time": 1796500202,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 1509123,
+     "time": 1796500203,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 929432,
+     "time": 1796500503,
+     "after_seconds": 300
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T1_enter",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T1_at_cap",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_cap_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_no_new_shares",
+     "ok": true,
+     "got": 1969289155329505985894,
+     "want": 1969289155329505985894,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_no_new_exposure",
+     "ok": true,
+     "got": 1999999999,
+     "want": 1999999999,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_idle_credit",
+     "ok": true,
+     "got": 200000000,
+     "want": 200000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_over_cap",
+     "ok": true,
+     "got": 3176797424,
+     "want": 3176797424,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_idle_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_no_charge",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1_main_unchanged",
+     "ok": true,
+     "got": 1969289155329505985894,
+     "want": 1969289155329505985894,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_draw_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_draw_paid",
+     "ok": true,
+     "got": 200000000,
+     "want": 200000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_trim_required",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_cash_consumed",
+     "ok": true,
+     "got": 3500000000,
+     "want": 3500000000,
+     "note": "fixture precondition; not a real-market proof",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_re_read_trim",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_half_after_draw",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T1_signal",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T1_blocked_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T1_blocked_idle",
+     "ok": true,
+     "got": 600000008,
+     "want": 600000008,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T1_blocked_exposure",
+     "ok": true,
+     "got": 1378502402207571718798,
+     "want": 1378502402207571718798,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T1_signal_refusal",
+     "ok": true,
+     "got": 3694906102,
+     "want": 3694906102,
+     "note": "expected error selector",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step1",
+     "id": "T1_mark",
+     "value": 1999999999,
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1_drawn",
+     "value": 600000008,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 3,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906834,
+   "block_time": 1796500199,
+   "ms": 183,
+   "gas": 28967780,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T1b",
+   "contract": "T1b_Cash",
+   "claim": "The main route delivers F but refuses F plus one atom, subject to the explicit share funding fixture.",
+   "touches": [
+    "D300",
+    "F boundary"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create T1b_Cash",
+     "ok": true,
+     "gas": 1173728
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 2180192,
+     "time": 1796500203,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 893943,
+     "time": 1796500204,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T1b_covers_idle",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T1b_real_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_claim_precondition",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_F_plus_atom",
+     "ok": true,
+     "got": 100,
+     "want": 100,
+     "note": "expected market liquidity error, not insufficient shares",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_F_withdraw",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_cash_received",
+     "ok": true,
+     "got": 33057472415849,
+     "want": 33057472415849,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step1",
+     "id": "T1b_F",
+     "value": 78047484200113,
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_F_now",
+     "value": 33057472415849,
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1b_claim",
+     "value": 186147977836974,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)",
+    "before step1: 200,000,000,000,000,000,000,000,000 units of MAIN_VAULT put on $test (funding)",
+    "before step2: L: simulated main idle USD 1; synthetic main share funding supported in order 5c run, not a real owner balance."
+   ],
+   "address": "0xed591dc4375a9e8c959da1aaa3712ac1063fcc18",
+   "block": 130906853,
+   "block_time": 1796500201,
+   "ms": 4240,
+   "gas": 7714314,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T2",
+   "contract": "T2_Fallback",
+   "claim": "Failed or stale marks use the dated fallback and deposits close while idle exits continue.",
+   "touches": [
+    "D295",
+    "D301",
+    "MR-4.1 point 9"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T2_Fallback",
+     "ok": true,
+     "gas": 3604708
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 11549490,
+     "time": 1796500207,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 456343,
+     "time": 1796500208,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 291217,
+     "time": 1796759406,
+     "after_seconds": 259198
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 236679,
+     "time": 1796759407,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 231502,
+     "time": 1796759408,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T2_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T2_last_good",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T2_two_good",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_failed_mark",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_gas_hog_mark",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_paid",
+     "ok": true,
+     "got": 10000000000,
+     "want": 10000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_age_not_renewed",
+     "ok": true,
+     "got": 1796500207,
+     "want": 1796500207,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_gas_age",
+     "ok": true,
+     "got": 1796500207,
+     "want": 1796500207,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2_deposit_refused",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T2_before_72h",
+     "ok": true,
+     "got": 259199,
+     "want": 259199,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T2_before_cut",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T2_stale_answers",
+     "ok": true,
+     "got": 50000000000,
+     "want": 50000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T2_stale_refused",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T2_at_72h",
+     "ok": true,
+     "got": 259200,
+     "want": 259200,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T2_cut",
+     "ok": true,
+     "got": 40000000000,
+     "want": 40000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T2_second_cut",
+     "ok": true,
+     "got": 40000000000,
+     "want": 40000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T2_book_cut",
+     "ok": true,
+     "got": 90000000000,
+     "want": 90000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T2_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T2_recovered_one",
+     "ok": true,
+     "got": 49000000000,
+     "want": 49000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T2_recovered_two",
+     "ok": true,
+     "got": 48000000000,
+     "want": 48000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T2_new_time",
+     "ok": true,
+     "got": 1796759408,
+     "want": 1796759408,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 125,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906895,
+   "block_time": 1796500205,
+   "ms": 164,
+   "gas": 21525967,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T2b",
+   "contract": "T2b_FailedPayout",
+   "claim": "A failed mark does not renew the cache age on a payout drawn from that holding.",
+   "touches": [
+    "D295",
+    "D301",
+    "MR-4.1 point 9"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create MainMarkBuilder",
+     "ok": true,
+     "gas": 1882165
+    },
+    {
+     "step": "create T2b_FailedPayout",
+     "ok": true,
+     "gas": 3328986
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 16019938,
+     "time": 1796500207,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 633445,
+     "time": 1796500208,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T2b_enter",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T2b_cache",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T2b_idle_empty",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_read_fails",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_fallback",
+     "ok": true,
+     "got": 1999999999,
+     "want": 1999999999,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_failed_mark_payout",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_paid",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_holding_sold",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_cache_debited",
+     "ok": true,
+     "got": 1899999999,
+     "want": 1899999999,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_paid_age_unchanged",
+     "ok": true,
+     "got": 1796500207,
+     "want": 1796500207,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2b_elapsed_age",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 3,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x5a730ecde1fedf5c387a4497153d5ec56ba1517c",
+   "block": 130906897,
+   "block_time": 1796500205,
+   "ms": 179,
+   "gas": 27020562,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T2c",
+   "contract": "T2c_NoLag",
+   "claim": "A failed zero-valued read alone shuts deposits with zero book lag.",
+   "touches": [
+    "D295",
+    "D301",
+    "MR-4.1 point 9"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T2c_NoLag",
+     "ok": true,
+     "gas": 2992660
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 9420795,
+     "time": 1796500208,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 153156,
+     "time": 1796500209,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T2c_open_control",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T2c_zero_holding",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2c_only_read_fails",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2c_no_lag",
+     "ok": true,
+     "got": 1000000000,
+     "want": 1000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T2c_fail_only_refusal",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906902,
+   "block_time": 1796500206,
+   "ms": 4276,
+   "gas": 17722639,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3",
+   "contract": "T3_Force",
+   "claim": "Accrued forced exit charges 1% on the forced proceeds and enforces the whole-sale floor. The mark is refreshed in an earlier step.",
+   "touches": [
+    "D293",
+    "MR-4.1 point 10"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3_Force",
+     "ok": true,
+     "gas": 4632268
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 9654895,
+     "time": 1796500212,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 209636,
+     "time": 1796500213,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 579833,
+     "time": 1796500214,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 104777,
+     "time": 1796586614,
+     "after_seconds": 86400
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 345465,
+     "time": 1796586615,
+     "after_seconds": 1
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 122384,
+     "time": 1796673015,
+     "after_seconds": 86400
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3_deposit_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3_deposit_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3_idle",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3_accrual_required",
+     "ok": true,
+     "got": 1964658850,
+     "want": 1964658850,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3_ordinary_first",
+     "ok": true,
+     "got": 2525787988,
+     "want": 2525787988,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3_ordinary_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3_ordinary_paid",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3_no_penalty",
+     "ok": true,
+     "got": 100000000000000000000,
+     "want": 100000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_no_allowance",
+     "ok": true,
+     "got": 36,
+     "want": 36,
+     "note": "expected arithmetic error 0x11",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_changed_mark",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_over_floor",
+     "ok": true,
+     "got": 3002011602,
+     "want": 3002011602,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_cost_020",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_paid_020",
+     "ok": true,
+     "got": 998000001,
+     "want": 998000001,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_charge_020",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_remain_020",
+     "ok": true,
+     "got": 1000000002,
+     "want": 1000000002,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_econ_020",
+     "ok": true,
+     "got": 8899999998,
+     "want": 8899999998,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_other_shares_020",
+     "ok": true,
+     "got": 4000000000000000000000,
+     "want": 4000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_credit_020",
+     "ok": true,
+     "got": 4003589735,
+     "want": 3999101325,
+     "note": "claim with charge exceeds counterfactual without charge",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_retained_020",
+     "ok": true,
+     "got": 4003589735,
+     "want": 4003589735,
+     "note": "remaining claim after recognition; greater than same sale without charge",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_cost_100",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_paid_100",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_charge_100",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_remain_100",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_econ_100",
+     "ok": true,
+     "got": 8799999998,
+     "want": 8799999998,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_other_shares_100",
+     "ok": true,
+     "got": 4000000000000000000000,
+     "want": 4000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_credit_100",
+     "ok": true,
+     "got": 4003585185,
+     "want": 4003134833,
+     "note": "claim with charge exceeds counterfactual without charge",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T3_retained_100",
+     "ok": true,
+     "got": 4003585185,
+     "want": 4003585185,
+     "note": "remaining claim after recognition; greater than same sale without charge",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step3",
+     "id": "T3_penalty_020",
+     "value": 9980001,
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3_loss_020",
+     "value": 2000001,
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_without_charge_020",
+     "value": 3999101325,
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_penalty_100",
+     "value": 990000,
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3_loss_100",
+     "value": 1000000,
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T3_without_charge_100",
+     "value": 4003134833,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 11,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906944,
+   "block_time": 1796500210,
+   "ms": 4303,
+   "gas": 20805286,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3b",
+   "contract": "T3b_Liquid",
+   "claim": "Ordinary cash is used first; with both cash routes dry a force may sell one holding while another remains.",
+   "touches": [
+    "D293",
+    "liquid part"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3b_Liquid",
+     "ok": true,
+     "gas": 3788262
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 17974626,
+     "time": 1796500217,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1513772,
+     "time": 1796500218,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 929608,
+     "time": 1796500219,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3b_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3b_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3b_idle_before",
+     "ok": true,
+     "got": 2000000000,
+     "want": 2000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3b_idle_empty",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3b_main_cash",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3b_force_refused",
+     "ok": true,
+     "got": 2525787988,
+     "want": 2525787988,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3b_ordinary_main_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3b_no_charge",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_dry_main",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_dry_idle",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_other_holding",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_dry_force",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "force with other holding and no ordinary cash",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_dry_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3b_dry_sold",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 5,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906988,
+   "block_time": 1796500215,
+   "ms": 170,
+   "gas": 29362296,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T4",
+   "contract": "T4_Rate",
+   "claim": "Independent USD 100,000 books measure the zero wait and the 0.1% gift boundary under the 200% annual cap.",
+   "touches": [
+    "D295",
+    "rate cap setting"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create T4_Rate",
+     "ok": true,
+     "gas": 3064636
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 7648426,
+     "time": 1796500217,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 196350,
+     "time": 1796500218,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 6509726,
+     "time": 1796500219,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 98775,
+     "time": 1796514410,
+     "after_seconds": 14191
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 160218,
+     "time": 1796514412,
+     "after_seconds": 2
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T4_seeded",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T4_rate",
+     "ok": true,
+     "got": 63419583967,
+     "want": 63419583967,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_001_no_wait",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_001_cap",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_001_open",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_01_exact_wait",
+     "ok": true,
+     "got": 14192,
+     "want": 14192,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_01_shut",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_01_before",
+     "ok": true,
+     "got": 14191,
+     "want": 14191,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_01_cap_before",
+     "ok": true,
+     "got": 100089998731,
+     "want": 100089998731,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_01_still_shut",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_01_after",
+     "ok": true,
+     "got": 14193,
+     "want": 14193,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_01_cap_after",
+     "ok": true,
+     "got": 100090011415,
+     "want": 100090011415,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_01_open",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step2",
+     "id": "T4_001_wait_s",
+     "value": 0,
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_01_wait_s",
+     "value": 14192,
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_01_last_shut_s",
+     "value": 14191,
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_01_first_open_s",
+     "value": 14193,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 202,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0xfa7a02a6a51322414970519fd7868fec9259777e",
+   "block": 130906989,
+   "block_time": 1796500215,
+   "ms": 148,
+   "gas": 17678131,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T4b",
+   "contract": "T4b_Yield",
+   "claim": "A 4% annual yield is recognised under the 200% cap; a 3% cap creates lag; losses enter in full.",
+   "touches": [
+    "D295",
+    "rate cap setting"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T4b_Yield",
+     "ok": true,
+     "gas": 3247468
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 17994870,
+     "time": 1796500217,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 431094,
+     "time": 1797709817,
+     "after_seconds": 1209600
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 117192,
+     "time": 1797709818,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T4b_high_cap",
+     "ok": true,
+     "got": 63419583967,
+     "want": 63419583967,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T4b_low_cap",
+     "ok": true,
+     "got": 951293759,
+     "want": 951293759,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4b_high_recognised",
+     "ok": true,
+     "got": 100153424657,
+     "want": 100153424657,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4b_low_lag",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4b_high_open",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4b_low_closed",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4b_loss_in_full",
+     "ok": true,
+     "got": 50001000000,
+     "want": 50001000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 201,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130906994,
+   "block_time": 1796500215,
+   "ms": 161,
+   "gas": 26946652,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T4c",
+   "contract": "T4c_OnePercent",
+   "claim": "An independent book measures the 1% gift boundary and the one-sum reward; exits remain open.",
+   "touches": [
+    "D295",
+    "rate cap setting"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create T4c_OnePercent",
+     "ok": true,
+     "gas": 3340428
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 7645760,
+     "time": 1796500218,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 172156,
+     "time": 1796500219,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 98770,
+     "time": 1796656322,
+     "after_seconds": 156103
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 160290,
+     "time": 1796656324,
+     "after_seconds": 2
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 191732,
+     "time": 1796656325,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T4c_seeded",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T4c_book",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_1_exact_wait",
+     "ok": true,
+     "got": 156104,
+     "want": 156104,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_1_shut",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T4_rate_role",
+     "ok": true,
+     "got": 2192845056,
+     "want": 2192845056,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_1_before",
+     "ok": true,
+     "got": 156103,
+     "want": 156103,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_1_cap_before",
+     "ok": true,
+     "got": 100989998731,
+     "want": 100989998731,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_1_still_shut",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_1_after",
+     "ok": true,
+     "got": 156105,
+     "want": 156105,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_1_cap_after",
+     "ok": true,
+     "got": 100990011415,
+     "want": 100990011415,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_1_open",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_reward_cap",
+     "ok": true,
+     "got": 100991017819,
+     "want": 100991017819,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_reward_shut",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_exit_during_lag",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_paid_during_lag",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step2",
+     "id": "T4_1_wait_s",
+     "value": 156104,
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T4_1_last_shut_s",
+     "value": 156103,
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T4_1_first_open_s",
+     "value": 156105,
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T4_reward_wait_s",
+     "value": 157678,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 105,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0xfa7a02a6a51322414970519fd7868fec9259777e",
+   "block": 130906999,
+   "block_time": 1796500216,
+   "ms": 4239,
+   "gas": 11609136,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T5",
+   "contract": "T5_Seed",
+   "claim": "Setup, first shares and seed custody are locked; later deposits retain bounded rounding.",
+   "touches": [
+    "D293",
+    "seed setting",
+    "MR-4.1 launch tasks"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T5_Seed",
+     "ok": true,
+     "gas": 3873996
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15173291,
+     "time": 1796500222,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 389819,
+     "time": 1796500223,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 316353,
+     "time": 1812311423,
+     "after_seconds": 15811200
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T5_before_ready",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_force_charge",
+     "ok": true,
+     "got": 10000000000000000,
+     "want": 10000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_recorder_ready",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_seed",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_roles",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_zero_perf",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_zero_management",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_gates",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T5_role_locked",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_atom",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "rounding at most one USDG atom",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_small",
+     "ok": true,
+     "got": 10000000,
+     "want": 10000000,
+     "note": "rounding at most one USDG atom",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_seed_redeem",
+     "ok": true,
+     "got": 2271688401,
+     "want": 2271688401,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_seed_transfer",
+     "ok": true,
+     "got": 2271688401,
+     "want": 2271688401,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_lock_no_exec",
+     "ok": true,
+     "got": 254696300,
+     "want": 254696300,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_no_role_change",
+     "ok": true,
+     "got": 2192845056,
+     "want": 2192845056,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5_no_role_submit",
+     "ok": true,
+     "got": 2192845056,
+     "want": 2192845056,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T5_donation_atom",
+     "ok": true,
+     "got": 0,
+     "want": 1,
+     "note": "rounding at most one USDG atom",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T5_donation_small",
+     "ok": true,
+     "got": 9999999,
+     "want": 10000000,
+     "note": "rounding at most one USDG atom",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T5_seed_unchanged",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 3,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907037,
+   "block_time": 1796500220,
+   "ms": 172,
+   "gas": 24909487,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T5b",
+   "contract": "T5b_Unseeded",
+   "claim": "Without the seed the smallest first deposit is vulnerable to a long donation recognition lag.",
+   "touches": [
+    "seed contrast"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create T5b_Unseeded",
+     "ok": true,
+     "gas": 2621727
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 7616834,
+     "time": 1796500222,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 110403,
+     "time": 1812311422,
+     "after_seconds": 15811200
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T5b_atom",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5b_unseeded_lag",
+     "ok": true,
+     "got": 1364950233,
+     "want": 1364950233,
+     "note": "expected error selector",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step2",
+     "id": "T5b_unseeded_book",
+     "value": 2,
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T5b_unseeded_cash",
+     "value": 1000000001,
+     "by_test": true
+    }
+   ],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0xfa7a02a6a51322414970519fd7868fec9259777e",
+   "block": 130907040,
+   "block_time": 1796500220,
+   "ms": 126,
+   "gas": 10348964,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6",
+   "contract": "T6_Signal",
+   "claim": "A second low after 5 minutes with no intervening high confirms; a high resets; 299 seconds does not confirm.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6_Signal",
+     "ok": true,
+     "gas": 3191687
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15730842,
+     "time": 1796500223,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 737550,
+     "time": 1796500224,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 721907,
+     "time": 1796500523,
+     "after_seconds": 299
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 66297,
+     "time": 1796500524,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 737506,
+     "time": 1796500525,
+     "after_seconds": 1
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 1927346,
+     "time": 1796500825,
+     "after_seconds": 300
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6_holding",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T6_median",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6_one_low",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6_below_no_reset",
+     "ok": true,
+     "got": 1796500224,
+     "want": 1796500224,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6_299s_no_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6_honest_reset",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6_after_reset_no_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6_confirmed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6_no_role",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6_anyone_protect",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6_all_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6_idle",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907047,
+   "block_time": 1796500221,
+   "ms": 4299,
+   "gas": 28269163,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6b",
+   "contract": "T6b_Timer",
+   "claim": "A low left uncleared for 60 minutes confirms the exit.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6b_Timer",
+     "ok": true,
+     "gas": 2877449
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15727322,
+     "time": 1796500228,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 604323,
+     "time": 1796500229,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 699604,
+     "time": 1796503828,
+     "after_seconds": 3599
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 1281963,
+     "time": 1796503829,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6b_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6b_not_yet",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6b_3599",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6b_3600",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6b_all_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907091,
+   "block_time": 1796500226,
+   "ms": 163,
+   "gas": 26346689,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6c",
+   "contract": "T6c_Gap",
+   "claim": "A three-hour gap after a reading below the median confirms and stale data blocks adding.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6c_Gap",
+     "ok": true,
+     "gas": 3068103
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15705243,
+     "time": 1796500228,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 64897,
+     "time": 1796500229,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 704131,
+     "time": 1796511029,
+     "after_seconds": 10800
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 678739,
+     "time": 1796511030,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 582353,
+     "time": 1796521829,
+     "after_seconds": 10799
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 1286359,
+     "time": 1796521830,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6c_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6c_above_gap_no_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6c_above_gap_held",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6c_under_median",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6c_before_gap",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6c_no_new",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6c_stale_add_refused",
+     "ok": true,
+     "got": 3694906102,
+     "want": 3694906102,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6c_gap_confirmed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6c_all_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907093,
+   "block_time": 1796500226,
+   "ms": 181,
+   "gas": 27245853,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6dA",
+   "contract": "T6dA_Recovery",
+   "claim": "23 hourly readings do not reopen; a missing hour and a low reset the count.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create MainOnlyBuilder",
+     "ok": true,
+     "gas": 1802002
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6dA_Recovery",
+     "ok": true,
+     "gas": 3060006
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15729841,
+     "time": 1796500228,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1294897,
+     "time": 1796500528,
+     "after_seconds": 300
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 718708,
+     "time": 1796504128,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 731231,
+     "time": 1796507728,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 731051,
+     "time": 1796511328,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 729933,
+     "time": 1796514928,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step7",
+     "ok": true,
+     "gas": 729863,
+     "time": 1796518528,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step8",
+     "ok": true,
+     "gas": 729749,
+     "time": 1796522128,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step9",
+     "ok": true,
+     "gas": 729677,
+     "time": 1796525728,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step10",
+     "ok": true,
+     "gas": 730540,
+     "time": 1796529328,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step11",
+     "ok": true,
+     "gas": 727862,
+     "time": 1796532928,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step12",
+     "ok": true,
+     "gas": 730398,
+     "time": 1796536528,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step13",
+     "ok": true,
+     "gas": 730305,
+     "time": 1796540128,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step14",
+     "ok": true,
+     "gas": 726956,
+     "time": 1796543728,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step15",
+     "ok": true,
+     "gas": 726818,
+     "time": 1796547328,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step16",
+     "ok": true,
+     "gas": 730005,
+     "time": 1796550928,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step17",
+     "ok": true,
+     "gas": 729890,
+     "time": 1796554528,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step18",
+     "ok": true,
+     "gas": 750372,
+     "time": 1796558128,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step19",
+     "ok": true,
+     "gas": 749820,
+     "time": 1796561728,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step20",
+     "ok": true,
+     "gas": 749177,
+     "time": 1796565328,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step21",
+     "ok": true,
+     "gas": 748624,
+     "time": 1796568928,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step22",
+     "ok": true,
+     "gas": 748048,
+     "time": 1796572528,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step23",
+     "ok": true,
+     "gas": 747407,
+     "time": 1796576128,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step24",
+     "ok": true,
+     "gas": 746784,
+     "time": 1796579728,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step25",
+     "ok": true,
+     "gas": 753131,
+     "time": 1796583328,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step26",
+     "ok": true,
+     "gas": 656181,
+     "time": 1796590528,
+     "after_seconds": 7200
+    },
+    {
+     "step": "step27",
+     "ok": true,
+     "gas": 653453,
+     "time": 1796594128,
+     "after_seconds": 3600
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6d_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6d_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6d_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step25",
+     "id": "T6d_23",
+     "ok": true,
+     "got": 23,
+     "want": 23,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step25",
+     "id": "T6d_not_back",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6d_gap_restart",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6d_gap_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step27",
+     "id": "T6d_reset",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step27",
+     "id": "T6d_bar_fixed",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907095,
+   "block_time": 1796500226,
+   "ms": 61025,
+   "gas": 41812306,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6dB",
+   "contract": "T6dB_Recovery",
+   "claim": "24 consecutive hourly readings reopen and admit the return.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create MainOnlyBuilder",
+     "ok": true,
+     "gas": 1802002
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6dB_Recovery",
+     "ok": true,
+     "gas": 3099638
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15729942,
+     "time": 1796500294,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1294910,
+     "time": 1796500594,
+     "after_seconds": 300
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 718686,
+     "time": 1796504194,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 731209,
+     "time": 1796507794,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 731118,
+     "time": 1796511394,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 729911,
+     "time": 1796514994,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step7",
+     "ok": true,
+     "gas": 729841,
+     "time": 1796518594,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step8",
+     "ok": true,
+     "gas": 729727,
+     "time": 1796522194,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step9",
+     "ok": true,
+     "gas": 729655,
+     "time": 1796525794,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step10",
+     "ok": true,
+     "gas": 730607,
+     "time": 1796529394,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step11",
+     "ok": true,
+     "gas": 727840,
+     "time": 1796532994,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step12",
+     "ok": true,
+     "gas": 730376,
+     "time": 1796536594,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step13",
+     "ok": true,
+     "gas": 730283,
+     "time": 1796540194,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step14",
+     "ok": true,
+     "gas": 726934,
+     "time": 1796543794,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step15",
+     "ok": true,
+     "gas": 726796,
+     "time": 1796547394,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step16",
+     "ok": true,
+     "gas": 729983,
+     "time": 1796550994,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step17",
+     "ok": true,
+     "gas": 729890,
+     "time": 1796554594,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step18",
+     "ok": true,
+     "gas": 750350,
+     "time": 1796558194,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step19",
+     "ok": true,
+     "gas": 749820,
+     "time": 1796561794,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step20",
+     "ok": true,
+     "gas": 749243,
+     "time": 1796565394,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step21",
+     "ok": true,
+     "gas": 748602,
+     "time": 1796568994,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step22",
+     "ok": true,
+     "gas": 748026,
+     "time": 1796572594,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step23",
+     "ok": true,
+     "gas": 747473,
+     "time": 1796576194,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step24",
+     "ok": true,
+     "gas": 746851,
+     "time": 1796579794,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step25",
+     "ok": true,
+     "gas": 753166,
+     "time": 1796583394,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step26",
+     "ok": true,
+     "gas": 2085168,
+     "time": 1796586994,
+     "after_seconds": 3600
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6d_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6d_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6d_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step25",
+     "id": "T6d_again_23",
+     "ok": true,
+     "got": 23,
+     "want": 23,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step25",
+     "id": "T6d_still_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6d_back_24",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6d_admit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6d_money_back",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907720,
+   "block_time": 1796500292,
+   "ms": 196,
+   "gas": 42627624,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6e",
+   "contract": "T6e_Bar",
+   "claim": "Seven days and 48 hours are exact boundaries; reference median is fixed when two founders give notice.",
+   "touches": [
+    "D303",
+    "MR-4.1 points 1 and 12"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6e_Bar",
+     "ok": true,
+     "gas": 1520493
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 6884166,
+     "time": 1796500294,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 142554,
+     "time": 1796500594,
+     "after_seconds": 300
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 44178,
+     "time": 1797105393,
+     "after_seconds": 604799
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 1498107,
+     "time": 1797105394,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 1332274,
+     "time": 1797278193,
+     "after_seconds": 172799
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 52460,
+     "time": 1797278194,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step2",
+     "id": "T6e_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6e_before_7d",
+     "ok": true,
+     "got": 140371493,
+     "want": 140371493,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6e_7d_elapsed",
+     "ok": true,
+     "got": 604799,
+     "want": 604799,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6e_7d_minus_one",
+     "ok": true,
+     "got": 140371493,
+     "want": 140371493,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_7d_exact",
+     "ok": true,
+     "got": 604800,
+     "want": 604800,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_not_lowered",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_not_founder",
+     "ok": true,
+     "got": 2085540725,
+     "want": 2085540725,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_proposed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_two_founders",
+     "ok": true,
+     "got": 2085540725,
+     "want": 2085540725,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_not_approved",
+     "ok": true,
+     "got": 2399296594,
+     "want": 2399296594,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6e_notice_reference",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6e_median_changed",
+     "ok": true,
+     "got": 60000000000,
+     "want": 60000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6e_early_notice",
+     "ok": true,
+     "got": 140371493,
+     "want": 140371493,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6e_old_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6e_new_bar",
+     "ok": true,
+     "got": 30000000000,
+     "want": 30000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6e_reference_fixed",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6e_not_immediate_entry",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [
+    {
+     "step": "step4",
+     "id": "T6e_reference_median",
+     "value": 100000000000,
+     "by_test": true
+    }
+   ],
+   "fixtures": [],
+   "address": "0xed591dc4375a9e8c959da1aaa3712ac1063fcc18",
+   "block": 130907724,
+   "block_time": 1796500292,
+   "ms": 140,
+   "gas": 13163809,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6f",
+   "contract": "T6f_Sparse",
+   "claim": "160 present readings update the median, 159 preserve it and prevent adding.",
+   "touches": [
+    "D303",
+    "MR-4.1 points 1 and 12"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6f_Sparse",
+     "ok": true,
+     "gas": 1002801
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 12771295,
+     "time": 1796500294,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 792295,
+     "time": 1796532694,
+     "after_seconds": 32400
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 526803,
+     "time": 1796536294,
+     "after_seconds": 3600
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6f_initial_160",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T6f_initial_159",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6f_160_count",
+     "ok": true,
+     "got": 160,
+     "want": 160,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6f_160_median",
+     "ok": true,
+     "got": 60000000000,
+     "want": 60000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6f_160_time",
+     "ok": true,
+     "got": 1796532694,
+     "want": 1796532694,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6f_160_add",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6f_159_count",
+     "ok": true,
+     "got": 159,
+     "want": 159,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6f_159_median",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6f_159_time",
+     "ok": true,
+     "got": 1796500294,
+     "want": 1796500294,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6f_159_no_add",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [],
+   "address": "0xed591dc4375a9e8c959da1aaa3712ac1063fcc18",
+   "block": 130907725,
+   "block_time": 1796500292,
+   "ms": 125,
+   "gas": 16782771,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6g",
+   "contract": "T6g_FrozenBar",
+   "claim": "A lower rolling median does not reduce the frozen bar or allow funds back in.",
+   "touches": [
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create MainOnlyBuilder",
+     "ok": true,
+     "gas": 1802002
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6g_FrozenBar",
+     "ok": true,
+     "gas": 3137777
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15722267,
+     "time": 1796500295,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1294911,
+     "time": 1796500595,
+     "after_seconds": 300
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 1286269,
+     "time": 1796504195,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 728125,
+     "time": 1796507795,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 728034,
+     "time": 1796511395,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 726827,
+     "time": 1796514995,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step7",
+     "ok": true,
+     "gas": 726757,
+     "time": 1796518595,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step8",
+     "ok": true,
+     "gas": 726643,
+     "time": 1796522195,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step9",
+     "ok": true,
+     "gas": 726571,
+     "time": 1796525795,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step10",
+     "ok": true,
+     "gas": 727523,
+     "time": 1796529395,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step11",
+     "ok": true,
+     "gas": 724756,
+     "time": 1796532995,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step12",
+     "ok": true,
+     "gas": 727292,
+     "time": 1796536595,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step13",
+     "ok": true,
+     "gas": 727199,
+     "time": 1796540195,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step14",
+     "ok": true,
+     "gas": 723850,
+     "time": 1796543795,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step15",
+     "ok": true,
+     "gas": 723712,
+     "time": 1796547395,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step16",
+     "ok": true,
+     "gas": 726899,
+     "time": 1796550995,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step17",
+     "ok": true,
+     "gas": 726806,
+     "time": 1796554595,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step18",
+     "ok": true,
+     "gas": 747266,
+     "time": 1796558195,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step19",
+     "ok": true,
+     "gas": 746736,
+     "time": 1796561795,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step20",
+     "ok": true,
+     "gas": 746159,
+     "time": 1796565395,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step21",
+     "ok": true,
+     "gas": 745518,
+     "time": 1796568995,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step22",
+     "ok": true,
+     "gas": 744942,
+     "time": 1796572595,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step23",
+     "ok": true,
+     "gas": 744389,
+     "time": 1796576195,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step24",
+     "ok": true,
+     "gas": 743767,
+     "time": 1796579795,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step25",
+     "ok": true,
+     "gas": 743105,
+     "time": 1796583395,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step26",
+     "ok": true,
+     "gas": 1143700,
+     "time": 1796586995,
+     "after_seconds": 3600
+    }
+   ],
+   "checks": [
+    {
+     "step": "step2",
+     "id": "T6g_exit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6g_initial_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6g_fallen_median",
+     "ok": true,
+     "got": 60000000000,
+     "want": 60000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6g_frozen_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6g_final_bar",
+     "ok": true,
+     "got": 100000000000,
+     "want": 100000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6g_recovery_zero",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6g_stays_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step26",
+     "id": "T6g_no_money_back",
+     "ok": true,
+     "got": 3694906102,
+     "want": 3694906102,
+     "note": "expected error selector",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907730,
+   "block_time": 1796500293,
+   "ms": 198,
+   "gas": 42209379,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T1c",
+   "contract": "T1c_Claim",
+   "claim": "The main vault cash cap uses the claim and balance, including atom boundaries.",
+   "touches": [
+    "D300",
+    "Order 6 R4"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create T1c_Claim",
+     "ok": true,
+     "gas": 713790
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 453201,
+     "time": 1796500295,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T1c_claim_binds",
+     "ok": true,
+     "got": 1000000000,
+     "want": 1000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T1c_claim_minus_atom",
+     "ok": true,
+     "got": 999999999,
+     "want": 999999999,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T1c_claim_plus_atom",
+     "ok": true,
+     "got": 1000000000,
+     "want": 1000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T1c_balance_binds",
+     "ok": true,
+     "got": 500000000,
+     "want": 500000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [],
+   "address": "0xfa7a02a6a51322414970519fd7868fec9259777e",
+   "block": 130907734,
+   "block_time": 1796500293,
+   "ms": 110,
+   "gas": 1166991,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3c",
+   "contract": "T3c_Router",
+   "claim": "A lender can force only his approved shares and only with an earlier mark; refused paths leave funds untouched.",
+   "touches": [
+    "D293",
+    "Order 6 R1",
+    "Order 6 R2",
+    "Order 6 R4"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3c_Router",
+     "ok": true,
+     "gas": 5057986
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 10114555,
+     "time": 1796500295,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 121209,
+     "time": 1796500296,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 68589,
+     "time": 1796500297,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 105415,
+     "time": 1796500298,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 222193,
+     "time": 1796500299,
+     "after_seconds": 1
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 248282,
+     "time": 1796500300,
+     "after_seconds": 1
+    },
+    {
+     "step": "step7",
+     "ok": true,
+     "gas": 62074,
+     "time": 1796500301,
+     "after_seconds": 1
+    },
+    {
+     "step": "step8",
+     "ok": true,
+     "gas": 325156,
+     "time": 1796500302,
+     "after_seconds": 1
+    },
+    {
+     "step": "step9",
+     "ok": true,
+     "gas": 235646,
+     "time": 1796500303,
+     "after_seconds": 1
+    },
+    {
+     "step": "step10",
+     "ok": true,
+     "gas": 62021,
+     "time": 1796500304,
+     "after_seconds": 1
+    },
+    {
+     "step": "step11",
+     "ok": true,
+     "gas": 282143,
+     "time": 1796500305,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3c_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3c_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3c_idle",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3c_no_fix",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3c_fix_after_accrue",
+     "ok": true,
+     "got": 1964658850,
+     "want": 1964658850,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3c_fixed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3c_second_fix",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3c_not_carried",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3c_separate_tx",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_probe_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_before_fix_changed",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_change_no_burn",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_change_no_pay",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_refresh_in_tx",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_same_tx_refresh",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_probe_revoked",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T3c_refresh_restored",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T3c_no_approval",
+     "ok": true,
+     "got": 36,
+     "want": 36,
+     "note": "expected arithmetic error 0x11",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T3c_no_approval_shares",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T3c_no_approval_cash",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step7",
+     "id": "T3c_approval",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T3c_one_call",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T3c_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T3c_charge",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T3c_other_shares",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T3c_slots_cleared",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step9",
+     "id": "T3c_other_approval_unusable",
+     "ok": true,
+     "got": 36,
+     "want": 36,
+     "note": "expected arithmetic error 0x11",
+     "by_test": true
+    },
+    {
+     "step": "step9",
+     "id": "T3c_a_unchanged",
+     "ok": true,
+     "got": 900010000000000000000,
+     "want": 900010000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step9",
+     "id": "T3c_b_unchanged",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step10",
+     "id": "T3c_b_approval",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step11",
+     "id": "T3c_b_one_call",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step11",
+     "id": "T3c_b_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step11",
+     "id": "T3c_a_not_spent",
+     "ok": true,
+     "got": 900010000000000000000,
+     "want": 900010000000000000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 4,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907734,
+   "block_time": 1796500293,
+   "ms": 180,
+   "gas": 22061297,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3d",
+   "contract": "T3d_FailedF",
+   "claim": "Failed F is not missing cash; actual ordinary payout succeeds and force is refused.",
+   "touches": [
+    "D293",
+    "Order 6 R3"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3d_FailedF",
+     "ok": true,
+     "gas": 3702639
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 17974248,
+     "time": 1796500295,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1425247,
+     "time": 1796500296,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3d_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3d_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3d_idle_before",
+     "ok": true,
+     "got": 2000000000,
+     "want": 2000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3d_idle_empty",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3d_main_cash",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_F_failed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_no_add",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_force_refused",
+     "ok": true,
+     "got": 2525787988,
+     "want": 2525787988,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_no_force_pay",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_no_force_burn",
+     "ok": true,
+     "got": 2000000000000000000000,
+     "want": 2000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_no_force_sale",
+     "ok": true,
+     "got": 2000000000,
+     "want": 2000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_actual_main_paid",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_cash",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_no_charge",
+     "ok": true,
+     "got": 99999999950000000038,
+     "want": 99999999950000000038,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3d_holding_unchanged",
+     "ok": true,
+     "got": 2000000000,
+     "want": 2000000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 5,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907738,
+   "block_time": 1796500293,
+   "ms": 4298,
+   "gas": 28258162,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6h",
+   "contract": "T6h_Boundary",
+   "claim": "Freshness and two-thirds recovery are strict at the exact boundary.",
+   "touches": [
+    "D303",
+    "Order 6 R4"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6h_Boundary",
+     "ok": true,
+     "gas": 923767
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 6863735,
+     "time": 1796500300,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 37968,
+     "time": 1796503899,
+     "after_seconds": 3599
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 698011,
+     "time": 1796503900,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 135033,
+     "time": 1796504200,
+     "after_seconds": 300
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 774331,
+     "time": 1796507800,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step6",
+     "ok": true,
+     "gas": 738528,
+     "time": 1796511400,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step7",
+     "ok": true,
+     "gas": 735827,
+     "time": 1796515000,
+     "after_seconds": 3600
+    },
+    {
+     "step": "step8",
+     "ok": true,
+     "gas": 755941,
+     "time": 1796518600,
+     "after_seconds": 3600
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6h_initial_add",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6h_fresh_3599",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6h_stale_3600",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6h_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6h_bar",
+     "ok": true,
+     "got": 90000000000,
+     "want": 90000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6h_one_above",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6h_exact_two_thirds",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step6",
+     "id": "T6h_exact_still_out",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step7",
+     "id": "T6h_one_below",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step8",
+     "id": "T6h_above_restarts",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [],
+   "address": "0xed591dc4375a9e8c959da1aaa3712ac1063fcc18",
+   "block": 130907778,
+   "block_time": 1796500298,
+   "ms": 117,
+   "gas": 13352718,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T1d",
+   "contract": "T1d_CashClaim",
+   "claim": "The actual MainCash.read path caps market cash by the main vault claim and includes idle once.",
+   "touches": [
+    "R10",
+    "D300"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create T1d_CashClaim",
+     "ok": true,
+     "gas": 350200
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 443547,
+     "time": 1796500300,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 80341,
+     "time": 1796500301,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 72283,
+     "time": 1796500302,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step2",
+     "id": "T1d_idle_fixture",
+     "ok": true,
+     "got": 1000000,
+     "want": 1000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1d_market_balance_fixture",
+     "ok": true,
+     "got": 9000000000,
+     "want": 9000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T1d_read_claim_binds",
+     "ok": true,
+     "got": 1001000000,
+     "want": 1001000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T1d_read_market_binds",
+     "ok": true,
+     "got": 5001000000,
+     "want": 5001000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step2: U: test-only claim read; no live position change.",
+    "before step2: U: test-only supply 6000 USDG and borrow 1000 USDG.",
+    "before step2: U: main idle USD 1.",
+    "before step2: U: lending contract USDG balance USD 9000.",
+    "before step3: U: test-only claim read; no live position change.",
+    "before step3: U: test-only supply 6000 USDG and borrow 1000 USDG.",
+    "before step3: U: main idle USD 1.",
+    "before step3: U: lending contract USDG balance USD 9000."
+   ],
+   "address": "0xed591dc4375a9e8c959da1aaa3712ac1063fcc18",
+   "block": 130907780,
+   "block_time": 1796500298,
+   "ms": 113,
+   "gas": 4412822,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3e",
+   "contract": "T3e_Refresh",
+   "claim": "A same-second refresh cannot void an unchanged earlier mark; a changed mark still refuses the force.",
+   "touches": [
+    "R8",
+    "D293"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3e_Refresh",
+     "ok": true,
+     "gas": 4138492
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 10139722,
+     "time": 1796500300,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 374764,
+     "time": 1796500301,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 361081,
+     "time": 1796500302,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3e_deposit_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3e_deposit_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3e_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_stranger_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_stranger_repeat",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_old_date",
+     "ok": true,
+     "got": 1796500300,
+     "want": 1796500300,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_old_value",
+     "ok": true,
+     "got": 3000000000,
+     "want": 3000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_same_second_pays",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3e_sold",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_changed_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_changed_repeat",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_prior_not_overwritten",
+     "ok": true,
+     "got": 1796500301,
+     "want": 1796500301,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_prior_net",
+     "ok": true,
+     "got": 2901000000,
+     "want": 2901000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_changed_refused",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_no_burn",
+     "ok": true,
+     "got": 900010000000000000000,
+     "want": 900010000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_no_pay",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_no_sale",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_restored_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_restored_pays",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_restored_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3e_restored_sold",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 4,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907780,
+   "block_time": 1796500298,
+   "ms": 167,
+   "gas": 20170087,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3f",
+   "contract": "T3f_IdleAtom",
+   "claim": "The router pays one idle atom first and charges only the remaining forced amount.",
+   "touches": [
+    "R9",
+    "D293"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3f_IdleAtom",
+     "ok": true,
+     "gas": 3823550
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 10045393,
+     "time": 1796500301,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 222252,
+     "time": 1796500302,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 348508,
+     "time": 1796500303,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3f_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3f_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3f_initial_idle",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3f_atom_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3f_idle_atom",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_before_accrual",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_atom_cannot_block",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_all_paid",
+     "ok": true,
+     "got": 99000001,
+     "want": 99000001,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_force_only_rest",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_rest_charge",
+     "ok": true,
+     "got": 99990001,
+     "want": 99990001,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_idle_consumed",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3f_stranger_unchanged",
+     "ok": true,
+     "got": 1000000000000,
+     "want": 1000000000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 3,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907786,
+   "block_time": 1796500299,
+   "ms": 198,
+   "gas": 19595731,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3g",
+   "contract": "T3g_MainDust",
+   "claim": "With F unreadable the router pays an ordinary-only exit and then main dust before a charged force.",
+   "touches": [
+    "R9",
+    "D293"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3g_MainDust",
+     "ok": true,
+     "gas": 4578485
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 18447850,
+     "time": 1796500301,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1401255,
+     "time": 1796500302,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 1231825,
+     "time": 1796500303,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 1663630,
+     "time": 1796500304,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3g_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3g_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3g_idle_empty",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3g_main_positive",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3g_b_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3g_liquid_only",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3g_liquid_paid",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3g_liquid_no_charge",
+     "ok": true,
+     "got": 100000000,
+     "want": 100000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3g_liquid_no_sale",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3g_drain_precondition",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3g_drained_to_dust",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3g_dust_exists",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3g_a_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3g_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_F_failed",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_dust_at_force",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_before_accrual",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_dust_cannot_block",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_full_paid",
+     "ok": true,
+     "got": 99000101,
+     "want": 99000101,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_force_only_rest",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_rest_charge",
+     "ok": true,
+     "got": 99990101,
+     "want": 99990101,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3g_dust_gone",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 6,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907790,
+   "block_time": 1796500299,
+   "ms": 198,
+   "gas": 32479073,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3h",
+   "contract": "T3h_AgeAllowance",
+   "claim": "A refreshed source cannot renew an old adapter mark; exact shares approved are enough at 3599 seconds, not at 3600 seconds.",
+   "touches": [
+    "R10",
+    "R11",
+    "D293"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3h_AgeAllowance",
+     "ok": true,
+     "gas": 4433025
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 10015975,
+     "time": 1796500302,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 537889,
+     "time": 1796503901,
+     "after_seconds": 3599
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 211356,
+     "time": 1796503902,
+     "after_seconds": 1
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 259178,
+     "time": 1796503903,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3h_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3h_idle",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_age_3599",
+     "ok": true,
+     "got": 3599,
+     "want": 3599,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_short_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_short_refused",
+     "ok": true,
+     "got": 36,
+     "want": 36,
+     "note": "expected arithmetic error 0x11",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_short_no_burn",
+     "ok": true,
+     "got": 1000000000000000000000,
+     "want": 1000000000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_short_no_pay",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_exact_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_age_3599_pays",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_exact_burn",
+     "ok": true,
+     "got": 99990000000000000000,
+     "want": 99990000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3h_allowance_zero",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_age_3600",
+     "ok": true,
+     "got": 3600,
+     "want": 3600,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_live_equal",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_stale_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_age_3600_refused",
+     "ok": true,
+     "got": 3886771181,
+     "want": 3886771181,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_stale_no_burn",
+     "ok": true,
+     "got": 900010000000000000000,
+     "want": 900010000000000000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_stale_no_pay",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_stale_no_sale",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3h_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3h_fresh_again",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T3h_fresh_paid",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 3,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907792,
+   "block_time": 1796500300,
+   "ms": 165,
+   "gas": 20613451,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T3i",
+   "contract": "T3i_MixedCash",
+   "claim": "The router pays one idle atom and USD 50 of actual main cash before forcing USD 99.",
+   "touches": [
+    "R9",
+    "D293"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create AdapterBuilder",
+     "ok": true,
+     "gas": 3466451
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T3i_MixedCash",
+     "ok": true,
+     "gas": 4190516
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 18440518,
+     "time": 1796500302,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 1145499,
+     "time": 1796500303,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 2334290,
+     "time": 1796500304,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T3i_a",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3i_b",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step1",
+     "id": "T3i_no_idle_initial",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3i_atom_deposit",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3i_idle_atom",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3i_approved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T3i_refresh",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_main_idle_fixture",
+     "ok": true,
+     "got": 50000000,
+     "want": 50000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_market_dry_fixture",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_holding_above_cash",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_before_accrual",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_mixed_pays",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_full_paid",
+     "ok": true,
+     "got": 149000001,
+     "want": 149000001,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_force_only_rest",
+     "ok": true,
+     "got": 99000000,
+     "want": 99000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_rest_charge",
+     "ok": true,
+     "got": 149990001,
+     "want": 149990001,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_idle_consumed",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_main_cash_consumed",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T3i_dry_holding_remains",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 5,000,000,000 units of USDG put on $test (funding)",
+    "before step3: U: USD 50 main idle; isolated state override.",
+    "before step3: U: lending contract cannot deliver any USDG; isolated state override."
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907798,
+   "block_time": 1796500300,
+   "ms": 194,
+   "gas": 31266851,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6i",
+   "contract": "T6i_FailedSignal",
+   "claim": "A confirmed fall pays the whole main holding through the ordinary route even with an unreadable F.",
+   "touches": [
+    "R7",
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create MainOnlyBuilder",
+     "ok": true,
+     "gas": 1802002
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6i_FailedSignal",
+     "ok": true,
+     "gas": 3014554
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15705243,
+     "time": 1796500303,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 80040,
+     "time": 1796500304,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 1357529,
+     "time": 1796511104,
+     "after_seconds": 10800
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6i_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6i_not_out_yet",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6i_anyone_protect",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6i_out_by_gap",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6i_F_unread",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6i_all_paid",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6i_resolved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)"
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907801,
+   "block_time": 1796500301,
+   "ms": 142,
+   "gas": 23648945,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  },
+  {
+   "id": "T6j",
+   "contract": "T6j_PartialSignal",
+   "claim": "After a confirmed fall actual partial cash is withdrawn, a dry retry leaves the exit unresolved, and returned cash completes it.",
+   "touches": [
+    "R7",
+    "D303",
+    "MR-4.1 point 1"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "step": "create MainOnlyBuilder",
+     "ok": true,
+     "gas": 1802002
+    },
+    {
+     "step": "create ReadingBuilder",
+     "ok": true,
+     "gas": 1689577
+    },
+    {
+     "step": "create T6j_PartialSignal",
+     "ok": true,
+     "gas": 3923449
+    },
+    {
+     "step": "step1",
+     "ok": true,
+     "gas": 15705301,
+     "time": 1796500303,
+     "after_seconds": 1
+    },
+    {
+     "step": "step2",
+     "ok": true,
+     "gas": 80040,
+     "time": 1796500304,
+     "after_seconds": 1
+    },
+    {
+     "step": "step3",
+     "ok": true,
+     "gas": 1780283,
+     "time": 1796511104,
+     "after_seconds": 10800
+    },
+    {
+     "step": "step4",
+     "ok": true,
+     "gas": 2237152,
+     "time": 1796511105,
+     "after_seconds": 1
+    },
+    {
+     "step": "step5",
+     "ok": true,
+     "gas": 1256441,
+     "time": 1796511106,
+     "after_seconds": 1
+    }
+   ],
+   "checks": [
+    {
+     "step": "step1",
+     "id": "T6j_initial",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step2",
+     "id": "T6j_not_out_yet",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_main_cash_fixture",
+     "ok": true,
+     "got": 400000000,
+     "want": 400000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_market_dry_fixture",
+     "ok": true,
+     "got": 0,
+     "want": 0,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_partial_call",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_out_by_gap",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_partial_paid",
+     "ok": true,
+     "got": 400000000,
+     "want": 400000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_partial_holding",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step3",
+     "id": "T6j_unresolved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_dry_retry",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_dry_no_cash",
+     "ok": true,
+     "got": 400000000,
+     "want": 400000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_dry_unresolved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_no_add",
+     "ok": true,
+     "got": 3694906102,
+     "want": 3694906102,
+     "note": "expected error selector",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_no_new_holding",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_deposit_to_idle",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_deposit_idle_credit",
+     "ok": true,
+     "got": 500000000,
+     "want": 500000000,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step4",
+     "id": "T6j_no_new_main_shares",
+     "ok": true,
+     "got": 554885474628419897330,
+     "want": 554885474628419897330,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6j_retry_anyone",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6j_rest_paid",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    },
+    {
+     "step": "step5",
+     "id": "T6j_resolved",
+     "ok": true,
+     "got": 1,
+     "want": 1,
+     "note": "",
+     "by_test": true
+    }
+   ],
+   "infos": [],
+   "fixtures": [
+    "before step1: 2,000,000,000 units of USDG put on $test (funding)",
+    "before step3: U: main idle USD 400; synthetic capacity.",
+    "before step3: U: lending contract balance zero.",
+    "before step4: U: still dry.",
+    "before step4: U: still dry.",
+    "before step5: U: cash returned to main while F still fails.",
+    "before step5: U: lending contract remains dry."
+   ],
+   "address": "0x2894cc3137a27e33627326fbb938dd8bd7466b41",
+   "block": 130907805,
+   "block_time": 1796500301,
+   "ms": 169,
+   "gas": 28474245,
+   "left_on_chain_bytes": 0,
+   "verdict": "PASS"
+  }
+ ]
+}

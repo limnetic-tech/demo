@@ -29,6 +29,21 @@ above or under any other licence in this repository. No right to use them
 is granted.
 
 ------------------------------------------------------------------------
+Not licensed: the folder prototypes/
+
+The files in the folder prototypes/ are not under the MIT License above
+or under any other licence in this repository, with one exception: a file
+there that names a licence in its own first lines is under that licence
+(prototypes/pack/interfaces/Core.sol: MIT; it holds function signatures
+excerpted from the interfaces of the repository morpho-org/vault-v2,
+Copyright (c) 2025 Morpho Association, which are under the MIT License).
+The other files are published
+so that anyone can read them and run their tests. No other right is
+granted: not to copy them into other work, not to deploy them and not to
+use them in a product. They are prototypes for tests and are not for
+deployment.
+
+------------------------------------------------------------------------
 Fonts embedded in Limnetic_demo_open.html
 
 The demo embeds the fonts Barlow, Barlow Condensed and Cormorant Garamond.
