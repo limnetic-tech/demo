@@ -16,6 +16,7 @@ An independent project on Robinhood Chain. This repository is where we show our 
 
 ## Updates
 
+- 7 Dec 2026: the demo's last screen, "Where we stand", is up to date: what is built and tested, the review that has started, what is not done, and what is planned next. It names this repository, the docs and the website.
 - 5 Dec 2026: the prototypes of the vault's main route, their tests and the test report are public in `prototypes/`. The demo has a live link.
 - 4 Dec 2026: the open demo.
 
@@ -28,7 +29,7 @@ Four screens, in one file you can click:
 - **An issuer deal**: a model of one lending market for an issuer's dollar, with a Lend side and a Multiply side, in good cases and bad ones. No issuer has signed and nobody has been asked. The vault would not lend there.
 - **Where we stand**: the plan, a picture of the planned product in which nothing works, every on-chain part of the design with its state, and the data in the file with a fingerprint of each source.
 
-The file runs on its own: it makes no outside request and connects to no wallet, server or contract. It was built while this repository was private: its line "Repository: on request." dates from then.
+The file runs on its own: it makes no outside request and connects to no wallet, server or contract.
 
 ## How to open the demo
 
